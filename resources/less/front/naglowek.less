@@ -626,3 +626,27 @@
 .podmenu-inwestycji.otwarte > li {
 	.wjazd-pozycji-menu(8; .12s);
 }
+
+// Od 02.12 menu ma 6 pozycji („Dostępne oferty”) - na wąskim desktopie ciaśniej, inaczej nachodzi na logo i telefon
+@media (min-width: @desktop) and (max-width: 1279.98px) {
+	.logo img {
+		width: 180px;
+	}
+
+	.menu-glowne {
+		> ul {
+			gap: clamp(14px, 1.6vw, 24px);
+		}
+
+		a {
+			font-size: 15px;
+		}
+	}
+}
+
+// 1400-1749: wraca pełny przycisk telefonu - ciaśniejsze odstępy menu (6 pozycji)
+@media (min-width: @desktop-xxl) and (max-width: 1749.98px) {
+	.menu-glowne > ul {
+		gap: clamp(24px, 1.7vw, 30px);
+	}
+}

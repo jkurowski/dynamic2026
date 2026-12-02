@@ -3,7 +3,7 @@
     $menuStopki = [
         ['nazwa' => 'Strona główna', 'link' => route('index'), 'aktywny' => request()->routeIs('index')],
         ['nazwa' => 'Inwestycje', 'link' => route('inwestycje.index'), 'aktywny' => request()->is('inwestycje*')],
-        ['nazwa' => 'Wybierz nieruchomość', 'link' => route('wyszukiwarka'), 'aktywny' => request()->is('wybierz-nieruchomosc*')],
+        ['nazwa' => 'Dostępne oferty', 'link' => route('wyszukiwarka'), 'aktywny' => request()->is('dostepne-oferty*')],
         ['nazwa' => 'Poznaj nas', 'link' => route('menu.show', ['uri' => 'poznaj-nas']), 'aktywny' => request()->is('poznaj-nas*')],
         ['nazwa' => 'Aktualności', 'link' => route('aktualnosci.index'), 'aktywny' => request()->is('aktualnosci*')],
         ['nazwa' => 'Kontakt', 'link' => route('contact'), 'aktywny' => request()->is('kontakt*')],

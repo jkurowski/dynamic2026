@@ -11,7 +11,7 @@
 @section('content')
 	<!-- ============ NAGŁÓWEK PODSTRONY ============ -->
 	<section class="naglowek-strony naglowek-wynikow">
-		<x-okruszki :sciezka="['Wybierz nieruchomość' => route('wyszukiwarka'), 'Schowek' => null]" />
+		<x-okruszki :sciezka="['Dostępne oferty' => route('wyszukiwarka'), 'Schowek' => null]" />
 		<x-etykieta class="na-srodku pojawia-sie">SCHOWEK</x-etykieta>
 		<h1 class="tytul-sekcji na-srodku rozjasnia-sie">Porównaj <span class="akcent">zapisane oferty</span></h1>
 	</section>

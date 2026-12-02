@@ -16,16 +16,15 @@ class Slider extends Model
     public const KATALOG = 'uploads/slider/';
 
     /**
-     * Slajdy z makiety (dynamic-front) - pokazywane, dopóki w panelu nie ma żadnego aktywnego slajdu.
-     * Makieta miała przy Konstancinie, Lake Village i Zielonej Polanie przypadkowe zdjęcia (kuchnia, Łazienki,
-     * lobby biura) - uwaga klienta 10.11, teraz wizualizacje z kart inwestycji (ok. 835 px szerokości;
-     * docelowo większe wizualizacje wgrane w panelu Slider).
+     * Slajdy domyślne - pokazywane, dopóki w panelu nie ma żadnego aktywnego slajdu: [lokalizacja, tytuł, przedrostek
+     * plików img/{przedrostek}-{768,1280,1920}.{jpg,webp}]. Od 02.12 wizualizacje od klienta (pCloud „KRH”, „LV i ZP”)
+     * zamiast zdjęć z kart (~835 px) - kadr 5:3 jak slajdy z panelu.
      */
     private const SLAJDY_MAKIETY = [
-        ['WARSZAWA · MOKOTÓW', 'Dom Hygge Twin', 'hero', true],
-        ['CHYLICE · KONSTANCIN-JEZIORNA', 'Konstancin Riverside House', 'lista-konstancin', false],
-        ['ZALESIE GÓRNE · GM. PIASECZNO', 'Segmenty Lake Village', 'lista-lake-village', false],
-        ['NOWA WOLA · GM. LESZNOWOLA', 'Zespół willowy Zielona Polana', 'lista-zielona-polana', false],
+        ['WARSZAWA · MOKOTÓW', 'Dom Hygge Twin', 'hero'],
+        ['CHYLICE · KONSTANCIN-JEZIORNA', 'Konstancin Riverside House', 'slider-konstancin-riverside-house'],
+        ['NOWA WOLA · GM. LESZNOWOLA', 'Segmenty Lake Village', 'slider-segmenty-lake-village'],
+        ['NOWA WOLA · GM. LESZNOWOLA', 'Zespół willowy Zielona Polana', 'slider-zespol-willowy-zielona-polana'],
     ];
 
     /**
@@ -124,10 +123,8 @@ class Slider extends Model
     private static function slajdyMakiety(): array
     {
         return array_map(function ($s) {
-            [$lokalizacja, $tytul, $plik, $responsywne] = $s;
-            $srcset = fn ($ext) => $responsywne
-                ? asset("img/hero-768.$ext") . ' 768w, ' . asset("img/hero-1280.$ext") . ' 1280w, ' . asset("img/hero-1920.$ext") . ' 1920w'
-                : asset("img/$plik.$ext");
+            [$lokalizacja, $tytul, $plik] = $s;
+            $srcset = fn ($ext) => asset("img/{$plik}-768.$ext") . ' 768w, ' . asset("img/{$plik}-1280.$ext") . ' 1280w, ' . asset("img/{$plik}-1920.$ext") . ' 1920w';
 
             $link = static::linkInwestycji($tytul);
 
@@ -139,7 +136,7 @@ class Slider extends Model
                 // strona inwestycji poza serwisem - w nowej karcie
                 'cel' => str_starts_with($link, url('/')) ? null : '_blank',
                 'alt' => 'Wizualizacja inwestycji ' . $tytul,
-                'zdjecieJpg' => asset('img/' . ($responsywne ? 'hero-1920' : $plik) . '.jpg'),
+                'zdjecieJpg' => asset("img/{$plik}-1920.jpg"),
                 'srcsetJpg' => $srcset('jpg'),
                 'srcsetWebp' => $srcset('webp'),
                 'szerokosc' => 1925,

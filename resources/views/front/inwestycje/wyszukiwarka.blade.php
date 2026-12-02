@@ -1,19 +1,19 @@
 @extends('layouts.page')
 
-{{-- Wybierz nieruchomość - oferta ze wszystkich inwestycji (szablon dynamic-front/wyszukiwarka.html).
+{{-- Dostępne oferty (do 02.12 „Wybierz nieruchomość”) - oferta ze wszystkich inwestycji (szablon dynamic-front/wyszukiwarka.html).
      ?ulubione=1 - schowek: glowny.js zostawia tylko lokale zapisane w przeglądarce i zmienia nagłówek. --}}
 @section('body_class', 'strona-wynikow')
 @section('main_class', 'ma-pasek-boczny')
-@section('meta_title', $page->title ?? 'Wybierz nieruchomość')
+@section('meta_title', $page->title ?? 'Dostępne oferty')
 @isset($page->meta_title) @section('seo_title', $page->meta_title) @endisset
 @isset($page->meta_description) @section('seo_description', $page->meta_description) @endisset
 
 @section('content')
 	<!-- ============ NAGŁÓWEK PODSTRONY ============ -->
 	<section class="naglowek-strony naglowek-wynikow">
-		<x-okruszki :sciezka="['Wybierz nieruchomość' => null]" />
+		<x-okruszki :sciezka="['Dostępne oferty' => null]" />
 		<x-etykieta class="na-srodku pojawia-sie">WYSZUKIWARKA</x-etykieta>
-		{{-- Nazewnictwo ustalone z klientem (27.10): nagłówek „Znajdź swój nowy dom”, przycisk „Pokaż oferty”, w menu „Wybierz nieruchomość” --}}
+		{{-- Nazewnictwo ustalone z klientem (27.10): nagłówek „Znajdź swój nowy dom”, przycisk „Pokaż oferty”, w menu od 02.12 „Dostępne oferty” (uwaga klienta 09.11) --}}
 		<h1 class="tytul-sekcji na-srodku rozjasnia-sie">Znajdź swój <span class="akcent">nowy dom</span></h1>
 	</section>
 
@@ -81,7 +81,7 @@
 				@if($inwestycja->link())
 					<a class="przycisk-inwestycji" href="{{ $inwestycja->link() }}" @if($inwestycja->linkZewnetrzny()) target="_blank" rel="noopener" @endif>STRONA INWESTYCJI</a>
 				@else
-					<span class="przycisk-inwestycji">WKRÓTCE</span>
+					<span class="przycisk-inwestycji">{{ $inwestycja->status == 3 ? 'W PRZYGOTOWANIU' : 'WKRÓTCE' }}</span>
 				@endif
 			</div>
 		@endforeach

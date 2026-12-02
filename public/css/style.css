@@ -1048,6 +1048,22 @@ strong {
 .podmenu-inwestycji.otwarte > li:nth-child(1) {
   animation-delay: 0.12s;
 }
+@media (min-width: 1025px) and (max-width: 1279.98px) {
+  .logo img {
+    width: 180px;
+  }
+  .menu-glowne > ul {
+    gap: clamp(14px, 1.6vw, 24px);
+  }
+  .menu-glowne a {
+    font-size: 15px;
+  }
+}
+@media (min-width: 1400px) and (max-width: 1749.98px) {
+  .menu-glowne > ul {
+    gap: clamp(24px, 1.7vw, 30px);
+  }
+}
 .hero {
   position: relative;
   min-height: 1080px;
@@ -9308,6 +9324,26 @@ input[type="range"].tor:focus-visible {
   .naglowek-inwestycji {
     padding-top: 3.5938vw;
     padding-bottom: 3.3854vw;
+  }
+}
+.inwestycje-w-przygotowaniu {
+  padding-top: 60px;
+}
+.inwestycje-w-przygotowaniu .naglowek-w-przygotowaniu {
+  padding-bottom: 40px;
+}
+.inwestycje-w-przygotowaniu .naglowek-w-przygotowaniu .wprowadzenie {
+  margin: 16px 0 0;
+  color: var(--tekst-na-ciemnym);
+  font-size: 28px;
+  line-height: 1.57;
+}
+@media (max-width: 1024px) {
+  .inwestycje-w-przygotowaniu {
+    padding-top: 30px;
+  }
+  .inwestycje-w-przygotowaniu .naglowek-w-przygotowaniu {
+    padding-bottom: 24px;
   }
 }
 .para-przyciskow {

@@ -41,6 +41,12 @@ class ChatSend extends Mailable
      */
     public function build()
     {
+        // „Odpowiedz” w poczcie biura idzie do klienta (gdy podał prawdziwy e-mail, nie noemail_...@example.com)
+        $email = $this->request['email'] ?? null;
+        if ($email && !$this->client->is_random_email && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $this->replyTo($email, $this->request['name'] ?? null);
+        }
+
         return $this->subject('DeveloPro - masz nową wiadomość ze strony: '.$this->request['page'])->view('admin.crm.client.chat.mail-template',
             [
                 'request' => $this->request,

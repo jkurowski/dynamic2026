@@ -138,7 +138,9 @@
 	});
 
 	// --- rozwijana lista inwestycji w menu ---
-	// Lista z CMS (layouts/partials/header: window.inwestycjeMenu) - „Wybierz nieruchomość” + inwestycje
+	// Lista z CMS (layouts/partials/header: window.inwestycjeMenu) - „Wszystkie inwestycje” + inwestycje.
+	// Napis „Inwestycje” i strzałka robią to samo - rozwijają listę (uwaga klienta 09.11: wcześniej napis
+	// prowadził do listy, a strzałka rozwijała menu).
 	var inwestycjeMenu = window.inwestycjeMenu || [];
 	var adresyMenu = window.adresyMenu || {};
 
@@ -191,6 +193,11 @@
 		});
 		$('#' + $przelacznik.attr('aria-controls')).removeClass('otwarte');
 	}
+
+	$(document).on('click', '.pozycja-inwestycje > a', function (zdarzenie) {
+		zdarzenie.preventDefault();
+		$(this).siblings('.przelacznik-inwestycji').trigger('click');
+	});
 
 	$(document).on('click', '.przelacznik-inwestycji', function (zdarzenie) {
 		zdarzenie.stopPropagation();

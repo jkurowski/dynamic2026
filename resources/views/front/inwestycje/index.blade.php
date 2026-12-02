@@ -33,4 +33,22 @@
 			@endforelse
 		</ul>
 	</section>
+
+	@if($wPrzygotowaniu->isNotEmpty())
+	<!-- ============ W PRZYGOTOWANIU (bez sprzedaży) ============ -->
+	<section class="kontener-inwestycji inwestycje-w-przygotowaniu" id="w-przygotowaniu" aria-labelledby="w-przygotowaniu-naglowek">
+		<div class="naglowek-w-przygotowaniu pojawia-sie">
+			<x-etykieta>W PRZYGOTOWANIU</x-etykieta>
+			<h2 class="tytul-sekcji rozjasnia-sie" id="w-przygotowaniu-naglowek">Inwestycje <span class="akcent">w przygotowaniu</span></h2>
+			<p class="wprowadzenie">Projekty, nad którymi pracujemy – sprzedaż jeszcze nie ruszyła.<br class="lamanie-desktop"> Zapytaj w Biurze Sprzedaży, a damy znać jako pierwsi.</p>
+		</div>
+		<ul class="siatka-inwestycji kolejno row list-unstyled">
+			@foreach($wPrzygotowaniu as $inwestycja)
+				<li class="col-12 col-md-6">
+					<x-inwestycje.karta :inwestycja="$inwestycja" :opoznienie="$loop->even ? 'opoznienie-1' : null" />
+				</li>
+			@endforeach
+		</ul>
+	</section>
+	@endif
 @endsection

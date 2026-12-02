@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Console\Commands\Concerns\ZdjeciaPortfolio;
 use App\Models\Investment;
 use App\Models\Property;
 use App\Models\PropertyPrice;
@@ -20,6 +21,9 @@ use Illuminate\Support\Facades\File;
  * Od 17.11: 16 domów etapu V z https://lakevillage.pl/etap-5 (numery, powierzchnie, działki, statusy, ceny)
  * + plan osiedla z obrysami domów - zapis jak z panelu: plan inwestycji (investments_plans) i pola
  * „Współrzędne punktów” (cords) / „HTML” (html) domu. Pokoje, taras i rzut nadal robocze.
+ * Od 02.12 (materiały klienta): lokalizacja ul. Malwy, Nowa Wola (nie Zalesie Górne), etap V gotowy do odbioru,
+ * taras 7,24 m² (to „+ 7,24 m²” ze strony), rzut i karta PDF każdego domu z lakevillage.pl, zdjęcia karty
+ * i nagłówka z wizualizacji klienta (database/demo/portfolio).
  * Segmenty spoza pliku (robocze 1A-2D z 27.10) są usuwane.
  *
  *   php artisan demo:lake-village     (po demo:hygge - inwestycja musi istnieć)
@@ -28,6 +32,8 @@ use Illuminate\Support\Facades\File;
  */
 class DemoLakeVillage extends Command
 {
+    use ZdjeciaPortfolio;
+
     protected $signature = 'demo:lake-village';
 
     protected $description = 'Demo segmentów: Lake Village - 16 domów etapu V z planem osiedla (database/demo/lake-village)';
@@ -61,11 +67,17 @@ class DemoLakeVillage extends Command
                     $inwestycja->fill([
                         'external_url' => null,
                         'show_prices' => 1,
-                        'date_end' => 'II kwartał 2027',
-                        'meta_title' => 'Segmenty Lake Village - Zalesie Górne',
-                        'meta_description' => 'Segmenty z ogrodami w Zalesiu Górnym, gm. Piaseczno.',
+                        'date_end' => 'Gotowe do odbioru',
+                        'location_label' => 'NOWA WOLA',
+                        'address' => 'ul. Malwy, gm. Lesznowola',
+                        'entry_content' => 'Segmenty z ogrodami w Nowej Woli',
+                        'lat' => 52.100826,
+                        'lng' => 20.9621748,
+                        'meta_title' => 'Segmenty Lake Village - Nowa Wola, gm. Lesznowola',
+                        'meta_description' => 'Segmenty z ogrodami i tarasem przy ul. Malwy w Nowej Woli, gm. Lesznowola. Etap V gotowy do odbioru.',
                     ]);
-                    $inwestycja->file_header = $this->zdjecieNaglowka('lista-lake-village');
+                    $inwestycja->file_header = $this->naglowekZPortfolio(self::SLUG) ?? $inwestycja->file_header;
+                    $inwestycja->file_thumb = $this->kartaZPortfolio(self::SLUG) ?? $inwestycja->file_thumb;
                     $inwestycja->save();
 
                     $this->segmenty($inwestycja, $dane, $propertyService);
@@ -81,16 +93,6 @@ class DemoLakeVillage extends Command
         $this->info('Gotowe. Źródło: ' . $dane['zrodlo']);
 
         return self::SUCCESS;
-    }
-
-    /** Nagłówek podstrony - wizualizacja karty z szablonu */
-    private function zdjecieNaglowka(string $zdjecie): string
-    {
-        File::ensureDirectoryExists(public_path('investment/header/webp'));
-        File::copy(public_path("img/{$zdjecie}.jpg"), public_path('investment/header/demo-' . self::SLUG . '.jpg'));
-        File::copy(public_path("img/{$zdjecie}.webp"), public_path('investment/header/webp/demo-' . self::SLUG . '.webp'));
-
-        return 'demo-' . self::SLUG . '.jpg';
     }
 
     private function segmenty(Investment $inwestycja, array $dane, PropertyService $propertyService): void
@@ -128,8 +130,13 @@ class DemoLakeVillage extends Command
                 'active' => 1,
             ])->save();
 
-            $rzut = base_path(self::KATALOG . 'rzuty/' . $typ['rzut']);
-            $propertyService->upload('lake-village-' . $s['numer'], new UploadedFile($rzut, $typ['rzut'], 'image/jpeg', null, true), $lokal, true);
+            // rzut i karta PDF domu z lakevillage.pl (tak samo jak przy wgrywaniu w panelu)
+            $tytul = 'lake-village-' . str_replace('/', '-', $s['numer']);
+            $rzut = base_path(self::KATALOG . 'rzuty/' . $s['rzut']);
+            $propertyService->upload($tytul, new UploadedFile($rzut, $s['rzut'], 'image/jpeg', null, true), $lokal, true);
+            File::ensureDirectoryExists(public_path(Property::KATALOG_RZUTOW . 'pdf'));
+            $pdf = base_path(self::KATALOG . 'pdf/' . $s['pdf']);
+            $propertyService->uploadPdf($tytul, new UploadedFile($pdf, $s['pdf'], 'application/pdf', null, true), $lokal, true);
 
             $this->historiaCen($lokal, $s, $typ['powierzchnia']);
             $lokal->priceComponents()->sync($skladniki);

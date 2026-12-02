@@ -11,8 +11,8 @@ use Illuminate\Support\Facades\File;
 
 /**
  * Inwestycja na nowym froncie: lista /inwestycje, podstrona, mapa i sekcja na stronie głównej,
- * wyszukiwarka /wybierz-nieruchomosc. Status: 1 w sprzedaży, 2 zrealizowana, 3 w realizacji (planowana),
- * 4 ukryta - nie ma jej nigdzie na froncie (np. Falenty przygotowywane przed startem sprzedaży).
+ * wyszukiwarka /dostepne-oferty. Status: 1 w sprzedaży, 2 zrealizowana, 3 w przygotowaniu (bez sprzedaży - karta
+ * na /inwestycje, np. Falenty i Mysiadło od 02.12), 4 ukryta - nie ma jej nigdzie na froncie.
  */
 trait InwestycjaNaFroncie
 {
@@ -20,7 +20,7 @@ trait InwestycjaNaFroncie
     public static array $STATUSY_FRONTU = [
         1 => ['sprzedaz', 'W SPRZEDAŻY'],
         2 => ['zrealizowane', 'ZREALIZOWANA'],
-        3 => ['realizacja', 'W REALIZACJI'],
+        3 => ['realizacja', 'W PRZYGOTOWANIU'],
     ];
 
     /** Rodzaje lokali, które sprzedajemy (bez komórek i miejsc postojowych) */

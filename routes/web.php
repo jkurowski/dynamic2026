@@ -102,7 +102,9 @@ Route::middleware(['restrictIp'])->group(function () {
         Route::get('/inwestycje', 'InwestycjeController@index')->name('inwestycje.index');
         Route::get('/inwestycje/{inwestycja}', 'InwestycjeController@show')->where('inwestycja', '[a-z0-9\-]+')->name('inwestycje.show');
         Route::get('/inwestycje/{inwestycja}/{lokal}', 'InwestycjeController@lokal')->where(['inwestycja' => '[a-z0-9\-]+', 'lokal' => '\d+(-[a-z0-9\-]*)?'])->name('inwestycje.lokal');
-        Route::get('/wybierz-nieruchomosc', 'WyszukiwarkaController@index')->name('wyszukiwarka');
+        Route::get('/dostepne-oferty', 'WyszukiwarkaController@index')->name('wyszukiwarka');
+        // stary adres (do 02.12) - z parametrami filtrów
+        Route::get('/wybierz-nieruchomosc', fn () => redirect(route('wyszukiwarka') . (request()->getQueryString() ? '?' . request()->getQueryString() : ''), 301));
 
         // Schowek: porównanie zapisanych lokali + zbiorcze zapytanie (lista w localStorage, ?lokale=1,2,3)
         Route::get('/schowek', 'SchowekController@index')->name('schowek');

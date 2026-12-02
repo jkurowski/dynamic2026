@@ -526,3 +526,27 @@
 		padding-bottom: 3.3854vw;
 	}
 }
+
+// Inwestycje w przygotowaniu (bez sprzedaży) - pod listą inwestycji w sprzedaży (decyzja klienta 29.11)
+.inwestycje-w-przygotowaniu {
+	padding-top: 60px;
+
+	.naglowek-w-przygotowaniu {
+		padding-bottom: 40px;
+
+		.wprowadzenie {
+			margin: 16px 0 0;
+			color: var(--tekst-na-ciemnym);
+			font-size: @tekst-sekcja;
+			line-height: 1.57;
+		}
+	}
+
+	@media (max-width: @duzy-ekran) {
+		padding-top: 30px;
+
+		.naglowek-w-przygotowaniu {
+			padding-bottom: 24px;
+		}
+	}
+}

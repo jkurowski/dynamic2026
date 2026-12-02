@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Console\Commands\Concerns\ZdjeciaPortfolio;
 use App\Models\Floor;
 use App\Models\Investment;
 use App\Models\Property;
@@ -26,6 +27,8 @@ use Illuminate\Support\Str;
  */
 class DemoHygge extends Command
 {
+    use ZdjeciaPortfolio;
+
     protected $signature = 'demo:hygge';
 
     protected $description = 'Demo inwestycji: Dom Hygge Twin z lokalami (database/demo/hygge) + 3 inwestycje jako karty';
@@ -69,13 +72,13 @@ class DemoHygge extends Command
             ['dom-hygge-twin', 'Dom Hygge Twin', 'WARSZAWA, MOKOTÓW', 'ul. Bobrowiecka 4B', 'Mieszkania na sprzedaż w stylu Hygge', null, 'lista-hygge', [52.4, 42.3],
                 ['type' => 2, 'city_id' => 1, 'date_end' => 'IV kwartał 2025', 'show_prices' => 1,
                  'meta_title' => 'Dom Hygge Twin - mieszkania na Mokotowie', 'meta_description' => 'Apartamenty i lokale usługowe w Domu Hygge Twin przy ul. Bobrowieckiej 4B na warszawskim Mokotowie.']],
-            ['konstancin-riverside-house', 'Konstancin Riverside House', 'CHYLICE', 'Konstancin-Jeziorna', 'Domy w Konstancinie-Jeziornej', null, 'lista-konstancin', [59.3, 79.9], ['type' => 3]],
+            ['konstancin-riverside-house', 'Konstancin Riverside House', 'CHYLICE', 'ul. Nadrzeczna, Konstancin-Jeziorna', 'Wille w otoczeniu zieleni nad rzeką', null, 'lista-konstancin', [59.3, 79.9], ['type' => 3, 'lat' => 52.081487, 'lng' => 21.060961]],
             ['zespol-willowy-zielona-polana', 'Zespół willowy Zielona Polana', 'NOWA WOLA', 'gm. Lesznowola', 'Domy w Nowej Woli', 'http://www.zielonapolana.pl/', 'lista-zielona-polana', [45.5, 81.3], ['type' => 3]],
-            ['segmenty-lake-village', 'Segmenty Lake Village', 'ZALESIE GÓRNE', 'gm. Piaseczno', 'Segmenty w Zalesiu Górnym', null, 'lista-lake-village', [44.6, 78.3], ['type' => 3, 'lat' => 52.0296, 'lng' => 21.0409]],
+            ['segmenty-lake-village', 'Segmenty Lake Village', 'NOWA WOLA', 'ul. Malwy, gm. Lesznowola', 'Segmenty z ogrodami w Nowej Woli', null, 'lista-lake-village', [44.6, 78.3], ['type' => 3, 'lat' => 52.100826, 'lng' => 20.9621748]],
         ];
 
         $hygge = null;
-        // Lake Village: Zalesie Górne - prawdziwe lat/lng (z $inne) zamiast pinezki z makiety (stała w Nowej Woli)
+        // Konstancin i Lake Village: prawdziwe lat/lng (z $inne) zamiast pinezek z makiety (ul. Nadrzeczna / ul. Malwy, 02.12)
         foreach ($inwestycje as $kolejnosc => [$slug, $nazwa, $miejsce, $adres, $wstep, $zewnetrzny, $zdjecie, [$left, $top], $inne]) {
             $inwestycja = Investment::firstOrNew(['slug' => $slug]);
             $inwestycja->fill(array_merge([
@@ -88,7 +91,8 @@ class DemoHygge extends Command
                 'sort' => $kolejnosc + 1,
             ], MapaStatyczna::wspolrzedne($left, $top), $inne));
             $inwestycja->slug = $slug;
-            $inwestycja->file_thumb = $this->zdjecieKarty($slug, $zdjecie);
+            // wizualizacja od klienta (database/demo/portfolio), a gdy jej nie ma - zdjęcie karty z szablonu
+            $inwestycja->file_thumb = $this->kartaZPortfolio($slug) ?? $this->zdjecieKarty($slug, $zdjecie);
             if ($slug === 'dom-hygge-twin') {
                 $inwestycja->file_header = $this->zdjecieNaglowka($slug, 'inw-hero');
             }

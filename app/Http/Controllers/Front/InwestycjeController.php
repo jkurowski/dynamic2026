@@ -24,6 +24,8 @@ class InwestycjeController extends Controller
         return view('front.inwestycje.index', [
             'page' => Page::where('uri', 'inwestycje')->first(),
             'inwestycje' => Investment::wSprzedazy()->with('city')->get(),
+            // bez sprzedaży (Falenty, Mysiadło - decyzja klienta 29.11): osobna sekcja pod listą
+            'wPrzygotowaniu' => Investment::where('status', 3)->orderBy('sort')->orderBy('id')->get(),
         ]);
     }
 

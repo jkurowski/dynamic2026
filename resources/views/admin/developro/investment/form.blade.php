@@ -55,7 +55,7 @@
                             'select' => [
                                 '1' => 'Inwestycja w sprzedaży',
                                 '2' => 'Inwestycja zakończona',
-                                '3' => 'Inwestycja planowana',
+                                '3' => 'Inwestycja w przygotowaniu (bez sprzedaży)',
                                 '4' => 'Inwestycja ukryta',
                             ],
                         ])

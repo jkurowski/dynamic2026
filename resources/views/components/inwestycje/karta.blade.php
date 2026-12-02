@@ -28,7 +28,7 @@
 			@if($link)
 				<a class="przycisk-inwestycji" href="{{ $link }}" @if($inwestycja->linkZewnetrzny()) target="_blank" rel="noopener" @endif>ZOBACZ INWESTYCJĘ</a>
 			@else
-				<span class="przycisk-inwestycji">WKRÓTCE</span>
+				<span class="przycisk-inwestycji">{{ $inwestycja->status == 3 ? 'W PRZYGOTOWANIU' : 'WKRÓTCE' }}</span>
 			@endif
 		</div>
 		<ul class="parametry-karty">

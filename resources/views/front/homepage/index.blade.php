@@ -51,7 +51,7 @@
 	</section>
 
 	<!-- ============ WYSZUKIWARKA ============ -->
-	<!-- Lista inwestycji z bazy (te z ofertą lokali); filtry przechodzą do /wybierz-nieruchomosc jako parametry adresu -->
+	<!-- Lista inwestycji z bazy (te z ofertą lokali); filtry przechodzą do /dostepne-oferty jako parametry adresu -->
 	<section class="wyszukiwarka pojawia-sie" aria-label="Wyszukiwarka nieruchomości">
 		<form class="pasek-wyszukiwarki" action="{{ route('wyszukiwarka') }}" method="get">
 
