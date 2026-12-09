@@ -109,7 +109,7 @@
 				<h2 class="tytul-sekcji jasny rozjasnia-sie">Budujemy zaufanie<br><span class="akcent">od pokoleń</span></h2>
 			</div>
 			<div class="opis pojawia-sie">
-				<p>Aktywnie uczestniczymy w życiu społecznym mieszkańców i należymy do Polskiego Związku Firm Deweloperskich</p>
+				<p>Pod obecną nazwą działamy od 2006 roku. Od tego czasu oddaliśmy blisko 1000 lokali o łącznej powierzchni ponad 40 tys. m² i należymy do Polskiego Związku Firm Deweloperskich</p>
 				<picture>
 					<source type="image/webp" srcset="{{ asset('img/poznaj-pzfd.webp') }}">
 					<img class="logo-zwiazku" src="{{ asset('img/poznaj-pzfd.png') }}" width="312" height="111" alt="Polski Związek Firm Deweloperskich" loading="lazy">
@@ -118,34 +118,49 @@
 		</div>
 	</section>
 
+	{{-- Uwaga klienta 03.12: historia oparta na realizacjach - od zrealizowanych, przez sprzedaż, po inwestycje
+	     w przygotowaniu (fakty z dynamicdevelopment.pl: /o-nas, /inwestycje-zakonczone). Szerokie i wąskie kafle
+	     na zmianę, jak w makiecie. Link tylko tam, gdzie inwestycja ma stronę. Pierwszy kafel wystaje za lewą
+	     krawędź ekranu (makieta), dlatego na początku tablicy ostatni etap - chronologia zaczyna się od drugiego. --}}
+	@php
+		$realizacje = [
+			['plik' => 'falenty', 'status' => 'W PRZYGOTOWANIU', 'nazwa' => 'Falenty i Mysiadło', 'miejsce' => 'gm. Raszyn i gm. Lesznowola', 'slug' => null, 'link' => route('inwestycje.index') . '#w-przygotowaniu'],
+			['plik' => 'zielona-polana', 'status' => 'ZREALIZOWANE · ETAPY 1-18', 'nazwa' => 'Zespół willowy Zielona Polana', 'miejsce' => 'Nowa Wola, gm. Lesznowola', 'slug' => 'zespol-willowy-zielona-polana'],
+			['plik' => 'lake-village', 'status' => 'ZREALIZOWANE · ETAPY 1-7', 'nazwa' => 'Segmenty Lake Village', 'miejsce' => 'Nowa Wola, gm. Lesznowola', 'slug' => 'segmenty-lake-village'],
+			['plik' => 'hygge-mokotow', 'status' => 'ZREALIZOWANE', 'nazwa' => 'Dom Hygge Mokotów', 'miejsce' => 'Warszawa, ul. Bobrowiecka 1B', 'slug' => null],
+			['plik' => 'hygge-twin', 'status' => 'W SPRZEDAŻY', 'nazwa' => 'Dom Hygge Twin', 'miejsce' => 'Warszawa, ul. Bobrowiecka 4B', 'slug' => 'dom-hygge-twin'],
+			['plik' => 'konstancin', 'status' => 'W SPRZEDAŻY · ETAP I', 'nazwa' => 'Konstancin Riverside House', 'miejsce' => 'Chylice, Konstancin-Jeziorna', 'slug' => 'konstancin-riverside-house'],
+		];
+	@endphp
 	<div class="kadr-historii">
 		<div class="tasma-historii pojawia-sie">
-			<picture class="szerokie">
-				<source type="image/webp" srcset="{{ asset('img/poznaj-hist-1.webp') }}">
-				<img src="{{ asset('img/poznaj-hist-1.jpg') }}" width="546" height="500" alt="Realizacja Dynamic Development" loading="lazy">
-			</picture>
-			<picture>
-				<source type="image/webp" srcset="{{ asset('img/poznaj-hist-2.webp') }}">
-				<img src="{{ asset('img/poznaj-hist-2.jpg') }}" width="405" height="500" alt="Realizacja Dynamic Development" loading="lazy">
-			</picture>
-			<picture class="szerokie">
-				<source type="image/webp" srcset="{{ asset('img/poznaj-hist-3.webp') }}">
-				<img src="{{ asset('img/poznaj-hist-3.jpg') }}" width="546" height="500" alt="Realizacja Dynamic Development" loading="lazy">
-			</picture>
-			<picture>
-				<source type="image/webp" srcset="{{ asset('img/poznaj-hist-4.webp') }}">
-				<img src="{{ asset('img/poznaj-hist-4.jpg') }}" width="405" height="500" alt="Realizacja Dynamic Development" loading="lazy">
-			</picture>
-			<picture>
-				<source type="image/webp" srcset="{{ asset('img/poznaj-hist-5.webp') }}">
-				<img src="{{ asset('img/poznaj-hist-5.jpg') }}" width="405" height="500" alt="Realizacja Dynamic Development" loading="lazy">
-		</picture>
+			@foreach($realizacje as $r)
+				@php
+					$link = $r['link'] ?? ($r['slug'] ? \App\Models\Investment::frontu()->firstWhere('slug', $r['slug'])?->link() : null);
+					$szerokie = $loop->index % 2 === 0;
+				@endphp
+				<figure class="karta-historii {{ $szerokie ? 'szerokie' : '' }}">
+					<picture>
+						<source type="image/webp" srcset="{{ asset('img/poznaj-realizacja-' . $r['plik'] . '.webp') }}">
+						<img src="{{ asset('img/poznaj-realizacja-' . $r['plik'] . '.jpg') }}" width="{{ $szerokie ? 546 : 405 }}" height="500" alt="{{ $r['nazwa'] }} - {{ $r['miejsce'] }}" loading="lazy">
+					</picture>
+					<figcaption>
+						<span class="status-historii">{{ $r['status'] }}</span>
+						@if($link)
+							<a class="nazwa-historii" href="{{ $link }}" @if(\Illuminate\Support\Str::startsWith($link, ['http://', 'https://']) && !\Illuminate\Support\Str::startsWith($link, url('/'))) target="_blank" rel="noopener" @endif>{{ $r['nazwa'] }}</a>
+						@else
+							<span class="nazwa-historii">{{ $r['nazwa'] }}</span>
+						@endif
+						<span class="miejsce-historii">{{ $r['miejsce'] }}</span>
+					</figcaption>
+				</figure>
+			@endforeach
 		</div>
-		<div class="nawigacja-historii pojawia-sie opoznienie-2" aria-label="Galeria historii firmy">
-			<button type="button" class="historia-poprzednia" aria-label="Poprzednie zdjęcie">
+		<div class="nawigacja-historii pojawia-sie opoznienie-2" aria-label="Realizacje Dynamic Development">
+			<button type="button" class="historia-poprzednia" aria-label="Poprzednia realizacja">
 				<img src="{{ asset('img/strzalka-poprzednia-duza.svg') }}" width="40" height="40" alt="">
 			</button>
-			<button type="button" class="historia-nastepna" aria-label="Następne zdjęcie">
+			<button type="button" class="historia-nastepna" aria-label="Następna realizacja">
 				<img src="{{ asset('img/strzalka-nastepna-duza.svg') }}" width="39" height="40" alt="">
 			</button>
 		</div>

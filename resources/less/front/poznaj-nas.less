@@ -432,9 +432,13 @@
 	margin-top: 55px;
 	padding-bottom: 112px;
 
+	// Kafel = zdjęcie realizacji z podpisem na dole (uwaga klienta 03.12: historia na realizacjach)
+	> * {
+		flex: 0 0 auto;
+	}
+
 	picture {
 		display: block;
-		flex: 0 0 auto;
 	}
 
 	img {
@@ -466,6 +470,13 @@
 	@media (max-width: @duzy-ekran) {
 		gap: 12px;
 		padding-bottom: 60px;
+		// Wyśrodkowana taśma zaczynała się na telefonie od środka historii - pierwszy kafel (ostatni etap)
+		// chowamy za lewą krawędzią, a pierwszy cały widoczny jest początek chronologii
+		justify-content: flex-start;
+
+		> :first-child {
+			margin-left: -328px; // 24px marginesu - 340px kafla - 12px odstępu
+		}
 	}
 
 	@media (max-width: (@telefon-duzy - 1px)) {
@@ -479,6 +490,79 @@
 		.szerokie img {
 			width: 56.62vw;
 			aspect-ratio: 546 / 500;
+		}
+
+		> :first-child {
+			margin-left: calc(12px - 56.62vw);
+		}
+	}
+}
+
+.karta-historii {
+	position: relative;
+	margin: 0;
+
+	figcaption {
+		// Na całą wysokość kafla - podpis przy dolnej krawędzi, a rozciągnięty link pokrywa całe zdjęcie
+		position: absolute;
+		inset: 1px;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		gap: 6px;
+		padding: 24px 24px 22px;
+		border-radius: 11px;
+		background: linear-gradient(to top, fade(@granat, 92%) 0%, fade(@granat, 70%) 22%, fade(@granat, 0%) 50%);
+		color: @bialy;
+		pointer-events: none;
+	}
+
+	.status-historii {
+		color: @pomaranczowy-jasny;
+		font-size: @tekst-drobny;
+		font-weight: 600;
+		letter-spacing: .08em;
+	}
+
+	.nazwa-historii {
+		color: @bialy;
+		font-size: @tekst-srodek;
+		font-weight: 600;
+		line-height: 1.25;
+		text-decoration: none;
+		pointer-events: auto;
+	}
+
+	a.nazwa-historii:hover,
+	a.nazwa-historii:focus-visible {
+		color: @pomaranczowy-jasny;
+	}
+
+	// Cały kafel klikalny (rozciągnięty link)
+	a.nazwa-historii::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	.miejsce-historii {
+		color: fade(@bialy, 80%);
+		font-size: @tekst-drobny;
+	}
+
+	@media (max-width: (@telefon-duzy - 1px)) {
+		figcaption {
+			gap: 3px;
+			padding: 12px;
+		}
+
+		.status-historii,
+		.miejsce-historii {
+			font-size: 11px;
+		}
+
+		.nazwa-historii {
+			font-size: 15px;
 		}
 	}
 }
@@ -577,7 +661,7 @@
 		padding-bottom: 0;
 		justify-content: flex-start;
 
-		> picture:first-child {
+		> :first-child {
 			margin-left: -304.5px;
 		}
 	}
@@ -626,7 +710,7 @@
 			width: 28.4375vw;
 		}
 
-		> picture:first-child {
+		> :first-child {
 			margin-left: -15.8594vw;
 		}
 	}

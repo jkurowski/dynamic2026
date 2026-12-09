@@ -356,3 +356,10 @@ Zasada: aktualizujemy tylko Bootstrap, jQuery, Inputmask, Moment, datepicker. Re
 - Formularz: `ChatSend` ma Reply-To = e-mail klienta (gdy prawdziwy). Lokalnie `page_email` = biuro@dynamicdevelopment.pl i `MAIL_FROM_ADDRESS` w .env (bez niego „An email must have a From header” - na serwerze sprawdzić .env). Test 02.12 lokalnie: schowek (3 lokale) i Kontakt bez e-maila → To: biuro@dynamicdevelopment.pl; testowi klienci usunięci.
 - Polityka prywatności: na dynamicdevelopment.pl jest tylko Cookiebot; na hyggemokotow.pl PDF `Polityka_prywatnosci_DynamicDevelopment2.pdf` (Dynamic Development 2 sp. z o.o., ustawa z 1997) - nieaktualny, nie wklejony; czekamy na tekst od klienta.
 - Na serwer: kod, /admin/sql → `2026_12_02_01_dostepne_oferty.sql`, `php -d open_basedir= artisan demo:lake-village`, `php -d open_basedir= artisan demo:portfolio`, w panelu Ustawienia → `page_email`, sprawdzić `MAIL_FROM_ADDRESS` w .env (po zmianie .env `config:clear`).
+
+## Wersja testowa dev.dynamicdevelopment.pl (Smarthost, 2026-12-09)
+- `ssh hygge-cpanel` (port 5739), kod `~/dynamic-cms` (git clone origin/main), docroot subdomeny = symlink na `~/dynamic-cms/public`.
+- PHP strony 8.2; w konsoli domyślnie 8.3 → artisan i composer zawsze przez `/opt/cpanel/ea-php82/root/usr/bin/php`.
+- Aktualizacja: `cd ~/dynamic-cms && git pull && /opt/cpanel/ea-php82/root/usr/bin/php /usr/local/bin/composer install --no-dev --optimize-autoloader`, nowe pliki SQL → `/admin/sql`, po zmianie `config/` → `artisan config:clear`. `public/investment` i `public/uploads` poza repo.
+- Dostęp na hasło HTTP (`public/.htaccess` na serwerze, nie w repo; dane w `database/instalacja/dev-dostep.txt`), `/.well-known/` bez hasła (AutoSSL), nagłówek `X-Robots-Tag: noindex, nofollow`. Baza `seohygge_devDD`, użytkownik `seohygge_dyncms`. Poczta: `MAIL_MAILER=log` (do ustalenia SMTP).
+- Obecna strona WordPress (`public_html/dynamicdevelopment.pl`) ma działać bez przerwy - nie ruszać; cron konta nie ruszać.
